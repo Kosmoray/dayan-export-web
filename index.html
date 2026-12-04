@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>家具与制造企业产品图、独立官网与参展画册方案｜大衍千机 × 子玉商业视觉</title>
+<meta name="description" content="面向出口与参展制造工厂：先把主打产品的场景大片与规格资料核准，一次配齐英文独立官网、24页参展印刷画册与国际站/亚马逊配图。先选1款看真实样稿。">
+<link rel="canonical" href="https://dayanqianji.asia/">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<style>
+:root {
+  --bg: #FAF7EF;
+  --surface: #FFFFFF;
+  --warm: #F3EDE0;
+  --ink: #183E3B;
+  --ink-deep: #112B29;
+  --text: #1F2421;
+  --muted: #5A6B65;
+  --line: #DCD5C5;
+  --accent: #CF653E;
+  --accent-hover: #B5512C;
+  --sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.nb { white-space: nowrap; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(250, 247, 239, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  gap: 16px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 17px;
+}
+.brand small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.nav { display: flex; gap: 22px; font-size: 15px; font-weight: 600; color: var(--muted); }
+.nav a { text-decoration: none; }
+.nav a:hover { color: var(--ink); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: var(--ink);
+  color: #FAF7EF;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  padding: 11px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: var(--ink-deep); }
+.btn.accent { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+.btn.accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.ghost:hover { background: var(--warm); }
+
+.hero { padding: 56px 0 48px; }
+.hero-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 36px; align-items: center; }
+.eyebrow { font: 700 13px var(--mono); color: var(--accent); letter-spacing: 0.06em; margin-bottom: 10px; }
+h1 { font-size: clamp(30px, 3.8vw, 44px); line-height: 1.18; color: var(--ink); margin-bottom: 16px; letter-spacing: -0.02em; }
+.lead { font-size: 17.5px; color: #313D3A; margin-bottom: 24px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+.trust-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.trust-strip strong { display: block; font-size: 17px; color: var(--ink); }
+.trust-strip span { font-size: 13.5px; color: var(--muted); line-height: 1.45; display: block; }
+
+/* Before/After Slider */
+.compare-card {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 18px 42px rgba(24, 62, 59, 0.08);
+}
+.ba-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+.ba-viewport img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 360ms cubic-bezier(.16,1,.3,1);
+}
+.ba-before-wrap { position: absolute; inset: 0; clip-path: inset(0 50% 0 0); }
+.ba-divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 2.5px; background: var(--ink); pointer-events: none; }
+.ba-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #FAF7EF;
+  font: 700 13px var(--mono);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.ba-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; z-index: 5; }
+.ba-badge { position: absolute; top: 12px; padding: 5px 10px; border-radius: 6px; font-size: 12.5px; font-weight: 700; z-index: 4; pointer-events: none; }
+.ba-badge.left { left: 12px; background: rgba(24, 62, 59, 0.88); color: #FAF7EF; }
+.ba-badge.right { right: 12px; background: rgba(207, 101, 62, 0.92); color: #FFFFFF; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chip {
+  background: var(--warm);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 5px 12px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.chip.active { background: var(--ink); color: #FAF7EF; border-color: var(--ink); }
+.loupe-caption { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+
+section.sec { padding: 64px 0; border-top: 1px solid var(--line); }
+section.sec.alt { background: var(--warm); }
+.sec-head { max-width: 740px; margin-bottom: 32px; }
+h2 { font-size: clamp(25px, 2.9vw, 34px); line-height: 1.24; color: var(--ink); margin-bottom: 8px; }
+.sec-sub { font-size: 16.5px; color: var(--muted); }
+
+/* 1-to-4 Switcher */
+.out-grid { display: grid; grid-template-columns: 0.36fr 0.64fr; gap: 22px; }
+.out-tabs { display: flex; flex-direction: column; gap: 10px; }
+.out-tab {
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  cursor: pointer;
+}
+.out-tab strong { display: block; font-size: 16.5px; color: var(--ink); }
+.out-tab span { display: block; font-size: 13.5px; color: var(--muted); margin-top: 3px; }
+.out-tab.active { background: var(--ink); border-color: var(--ink); }
+.out-tab.active strong { color: #F2AD88; }
+.out-tab.active span { color: #DCE7E4; }
+.out-panel {
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+.out-panel h3 { font-size: 22px; color: var(--ink); margin-bottom: 8px; }
+.out-bullets { padding-left: 18px; margin-top: 10px; display: grid; gap: 6px; font-size: 15px; }
+.spec-bar {
+  background: var(--warm);
+  border-radius: 9px;
+  padding: 14px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Pricing */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.pkg {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.pkg.featured { background: var(--ink); color: #FAF7EF; border: 2px solid var(--accent); }
+.pkg h3 { font-size: 20px; color: var(--ink); }
+.pkg.featured h3 { color: #FFFFFF; }
+.pkg .price { font: 700 32px var(--mono); color: var(--accent); margin: 8px 0; }
+.pkg.featured .price { color: #F2AD88; }
+.pkg .scene { font-size: 14px; color: var(--muted); padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.pkg.featured .scene { color: #C9DAD5; border-bottom-color: rgba(255,255,255,.18); }
+.pkg ul { padding-left: 18px; margin: 14px 0 18px; display: grid; gap: 8px; font-size: 15px; }
+.pkg .foot-note { font-size: 13.5px; color: var(--muted); font-weight: 600; margin-bottom: 14px; }
+.pkg.featured .foot-note { color: #F2AD88; }
+
+/* Art + Steps */
+.split-art { display: grid; grid-template-columns: 0.45fr 0.55fr; gap: 28px; align-items: center; }
+.art-box {
+  background: var(--bg);
+  border: 1px solid #E5DEC9;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+.art-box img { width: 100%; max-height: 320px; object-fit: contain; mix-blend-mode: multiply; }
+.step-stack { display: grid; gap: 12px; }
+.step-item { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+.step-item strong { color: var(--ink); font-size: 16.5px; display: block; margin-bottom: 4px; }
+.step-item p { font-size: 14.8px; color: #35423E; }
+
+/* Contact */
+.contact-box {
+  background: linear-gradient(135deg, #132F2C 0%, #183E3B 100%);
+  color: #FAF7EF;
+  border-radius: 16px;
+  padding: 36px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: center;
+}
+.qr-panel {
+  background: #FFFFFF;
+  color: var(--text);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.qr-panel img { width: 124px; height: 124px; object-fit: contain; border-radius: 8px; border: 1px solid var(--line); flex-shrink: 0; }
+
+footer { background: var(--ink-deep); color: #C5D4D0; padding: 36px 0; font-size: 14px; }
+.foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+
+@media (max-width: 920px) {
+  .hero-grid, .out-grid, .grid-3, .split-art, .contact-box { grid-template-columns: 1fr; }
+  .nav { display: none; }
+  .trust-strip { grid-template-columns: 1fr; }
+  .qr-panel { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a href="/" class="brand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" width="36" height="36" role="img" aria-label="大衍千机标识">
+  <defs><rect id="d" width="12" height="12" rx="1.4" fill="#183E3B"/></defs>
+  <g transform="translate(14 30) scale(.8)">
+    <use href="#d" x="0" y="0"/><use href="#d" x="19" y="0"/><use href="#d" x="38" y="0"/><use href="#d" x="57" y="0"/><use href="#d" x="76" y="0"/><use href="#d" x="95" y="0"/><use href="#d" x="114" y="0"/>
+    <use href="#d" x="0" y="19"/><use href="#d" x="19" y="19"/><use href="#d" x="38" y="19"/><use href="#d" x="57" y="19"/><use href="#d" x="76" y="19"/><use href="#d" x="95" y="19"/><use href="#d" x="114" y="19"/>
+    <use href="#d" x="0" y="38"/><use href="#d" x="19" y="38"/><use href="#d" x="38" y="38"/><use href="#d" x="57" y="38"/><use href="#d" x="76" y="38"/><use href="#d" x="95" y="38"/><use href="#d" x="114" y="38"/>
+    <use href="#d" x="0" y="57"/><use href="#d" x="19" y="57"/><use href="#d" x="38" y="57"/><use href="#d" x="57" y="57"/><use href="#d" x="76" y="57"/><use href="#d" x="95" y="57"/><use href="#d" x="114" y="57"/>
+    <use href="#d" x="0" y="76"/><use href="#d" x="19" y="76"/><use href="#d" x="38" y="76"/><use href="#d" x="57" y="76"/><use href="#d" x="76" y="76"/><use href="#d" x="95" y="76"/><use href="#d" x="114" y="76"/>
+    <use href="#d" x="0" y="95"/><use href="#d" x="19" y="95"/><use href="#d" x="38" y="95"/><use href="#d" x="57" y="95"/><use href="#d" x="76" y="95"/><use href="#d" x="95" y="95"/><use href="#d" x="114" y="95"/>
+    <use href="#d" x="0" y="114"/><use href="#d" x="19" y="114"/><use href="#d" x="38" y="114"/><use href="#d" x="57" y="114"/><use href="#d" x="76" y="114"/><use href="#d" x="95" y="114"/><use href="#d" x="114" y="114"/>
+  </g>
+  <rect x="120" y="16" width="12" height="12" rx="1.4" fill="#D7263D"/>
+</svg>
+      <span>大衍千机 × 子玉视觉<small>制造业产品大片 · 独立官网 · 参展画册</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#proof">实物细节核对</a>
+      <a href="#outputs">一套资料四种成品</a>
+      <a href="#pricing">明码实价套餐</a>
+      <a href="/sample/">老外看到的英文真样 ↗</a>
+      <a href="/deck/">10页合作画册 ↗</a>
+    </nav>
+    <a href="#contact" class="btn accent">加微信先看 1 款样稿</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="proof">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">专为广交会 / 广州上海家具展 / 出海制造工厂打造</div>
+        <h1>车间原图交给我们<br>独立官网、参展画册<br>与场景大片一次配齐</h1>
+        <p class="lead">不用把笨重样品拉去摄影棚折腾，也不用夹在摄影公司、画册设计与建站外包三拨人中间来回传话。先拿 1 款主打产品看真实样稿，厂里核对扶手、焊缝与比例满意后，再批量制作。</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn accent">发旧网址或 1 款产品看样稿</a>
+          <a href="/sample/" class="btn ghost">点此体验海外买家看到的英文单品页 ↗</a>
+          <a href="/deck/" class="btn ghost">打开 10 页全屏演示画册 ↗</a>
+        </div>
+        <div class="trust-strip">
+          <div>
+            <strong>先看 1 款样稿</strong>
+            <span>首款结构与光影确认无误后再批量铺开，不凭想象瞎编细节</span>
+          </div>
+          <div>
+            <strong>一位总负责人兜底</strong>
+            <span>大衍管英文梳理与网站代码，子玉管家居光影与画册排版</span>
+          </div>
+          <div>
+            <strong>代码账号完整移交</strong>
+            <span>拒绝“次年不交几万续费就关站”套路，员工可像填表一样自己换图</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="compare-card">
+        <div class="ba-viewport">
+          <img src="/assets/terrace-scene.jpg" id="cn-after" alt="制作完成的海景露台户外沙发场景效果示意">
+          <div class="ba-before-wrap" id="cn-clip">
+            <img src="/assets/raw-workshop.jpg" id="cn-before" alt="工厂车间提交的原始白底照片">
+          </div>
+          <span class="ba-badge left">① 工厂提交的原始车间照片</span>
+          <span class="ba-badge right">② 制作后的海景露台效果示意</span>
+          <div class="ba-divider" id="cn-line"></div>
+          <div class="ba-handle" id="cn-knob">⇄</div>
+          <input type="range" class="ba-range" id="cn-slider" min="5" max="95" value="46" aria-label="左右拖动对比车间原片与制作后的露台场景图">
+        </div>
+        <div class="chip-row" id="cn-chips">
+          <button type="button" class="chip active" data-z="1" data-org="50% 55%" data-note="左右拖动上方滑块对比：三人位、单人椅与方茶几整体高宽比例与原图严格一致。">看整体比例</button>
+          <button type="button" class="chip" data-z="1.32" data-org="22% 68%" data-note="扶手与编织核对：柚木扶手弧度与侧边黑色透气网眼逐处还原；原图拍不清的地方先请厂里补拍。">放大看扶手与编织</button>
+          <button type="button" class="chip" data-z="1.32" data-org="48% 82%" data-note="脚架与连接位核对：铝合金斜撑脚角度、离地高度与框架连接位照实物核准。">放大看脚架与连接</button>
+        </div>
+        <p class="loupe-caption" id="cn-note">左右拖动上方滑块对比：三人位、单人椅与方茶几整体高宽比例与原图严格一致。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 TO 4 -->
+  <section class="sec alt" id="outputs">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">同一份核准底表 · 四种卖货成品</div>
+        <h2>核准一次产品尺寸和材质，同步排好四套门面</h2>
+        <p class="sec-sub">不用厂长自己头疼憋英文：我们先参考 5 家欧美同类成熟品牌，把采购商最常问的材质、装柜量与起订量整理成中文请厂里核对，再写成地道英文并排进四种载体。</p>
+      </div>
+
+      <div class="out-grid">
+        <div class="out-tabs" id="cn-tabs">
+          <button type="button" class="out-tab active" data-k="web">
+            <strong>① 英文/中文独立官网单品页</strong>
+            <span>买家电脑端看大图、下一页产品规格单、带型号发询盘</span>
+          </button>
+          <button type="button" class="out-tab" data-k="print">
+            <strong>② 24 页参展印刷画册文件</strong>
+            <span>按印厂色彩与出血边标准排版，印大货前先打一本实体样书</span>
+          </button>
+          <button type="button" class="out-tab" data-k="ali">
+            <strong>③ 阿里国际站详情页配图包</strong>
+            <span>切好标准宽度长图与实力模块，厂里运营一小时直接替换上架</span>
+          </button>
+          <button type="button" class="out-tab" data-k="amz">
+            <strong>④ 亚马逊店铺场景与尺寸图</strong>
+            <span>适配跨境旗舰店横幅、生活场景与尺寸标注图（有店铺工厂适用）</span>
+          </button>
+        </div>
+
+        <div class="out-panel">
+          <div>
+            <div class="eyebrow" id="p-kicker">成品形态 01 · 独立官网单品页</div>
+            <h3 id="p-title">让欧美采购商三分钟看全规格，直接拿上采购会讨论</h3>
+            <p id="p-desc">海外买手习惯在电脑大屏上同时打开几家工厂对比。我们把每款家具的场景大图、长宽高尺寸、框架厚度、面料说明和起订量排在同一页，点一下就能保存一页产品资料单，询价时自动带上对应型号。</p>
+            <ul class="out-bullets" id="p-list">
+              <li>海外电脑与手机打开干净利索，同时方便谷歌与海外常用 AI 搜索工具读取产品参数</li>
+              <li>配好直观后台与 15 分钟操作视频，文员自己就能换新产品图、改尺寸</li>
+              <li>约定范围内的网站代码、图片原片与管理账号清清楚楚移交工厂</li>
+            </ul>
+          </div>
+          <div class="spec-bar">
+            <span style="font-weight:700;color:var(--ink);font-size:14px">想亲眼看看海外买家点开是什么样？</span>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <a href="/sample/" class="btn accent">打开英文单品真样页 ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="sec" id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">只卖看得见摸得着的扎实成品 · 丰俭由人</div>
+        <h2>明码实价三个主力方案：急参展可单做画册，一步到位选整套</h2>
+        <p class="sec-sub">标准口径说明：1 款标准产品指 1 个固定造型配 1 种主打颜色（含 4 张场景与细节图）；同造型加做其他颜色按 ¥300/色明码核定。不含线下纸张印刷费及第三方平台年费。</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="pkg">
+          <div>
+            <h3>方案一｜参展画册与大片包</h3>
+            <div class="price">¥19,800</div>
+            <div class="scene">适合：网站暂时不动，急着筹备春季广州/上海家具展的工厂</div>
+            <ul>
+              <li><strong>8 款标准主打产品</strong>场景与细节图（每款配齐 4 张，共 32 张）</li>
+              <li><strong>24 页参展画册</strong>印刷厂高清排版文件</li>
+              <li>适配阿里国际站详情页标准宽度配图包</li>
+              <li>先做 1 款代表产品样稿核对结构，确认再批量做</li>
+            </ul>
+          </div>
+          <div>
+            <div class="foot-note">90 天内若想升级独立官网，可按约定直接复用已做图片</div>
+            <a href="#contact" class="btn ghost" style="width:100%">咨询参展画册包</a>
+          </div>
+        </div>
+
+        <div class="pkg featured">
+          <div>
+            <h3>方案二｜官网与画册整套包</h3>
+            <div class="price">¥49,800</div>
+            <div class="scene">适合：希望把产品大片、英文独立官网、参展画册与平台配图一次配齐的出海/品牌厂</div>
+            <ul>
+              <li><strong>英文独立官网整站搭建</strong>（含后台换图改字、带型号询价与代码交接）</li>
+              <li><strong>买家常问问题整理</strong>与全站地道英文产品资料撰写</li>
+              <li><strong>8 款标准主打产品</strong>场景图 + <strong>一键下载一页规格单</strong>（另可顺带整理上架 15 款内现有合格老产品图）</li>
+              <li><strong>24 页参展印刷画册文件</strong> + 国际站及亚马逊配图</li>
+            </ul>
+          </div>
+          <div>
+            <div class="foot-note">比分开找摄影棚、画册公司与建站外包省心省预算，一位负责人管到底</div>
+            <a href="#contact" class="btn accent" style="width:100%">优先咨询整套方案 →</a>
+          </div>
+        </div>
+
+        <div class="pkg">
+          <div>
+            <h3>方案三｜独立官网标准包</h3>
+            <div class="price">¥29,800</div>
+            <div class="scene">适合：厂里已经拍好现成高质量产品图，只需升级英文独立官网（中文内销版 ¥19,800）</div>
+            <ul>
+              <li>独立官网搭建（15 款以内现有合格图整理上架）</li>
+              <li>每款产品配<strong>一页产品资料单下载</strong>与带型号询价通知</li>
+              <li>自适应海外采购商电脑大屏与手机端浏览</li>
+              <li>完整移交网站代码、账号与 15 分钟更新演示视频</li>
+            </ul>
+          </div>
+          <div>
+            <div class="foot-note">如需海外仓现货家庭零售刷卡商城（支持分期付款与大件卡车运费计算），可单独规划</div>
+            <a href="#contact" class="btn ghost" style="width:100%">咨询独立官网包</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS & COLLABORATION -->
+  <section class="sec alt">
+    <div class="wrap split-art">
+      <div class="art-box">
+        <img src="/assets/05-dayan.jpg" alt="先核准第一款代表产品样稿再稳步批量推进">
+        <p style="font-size:13.5px;color:var(--muted);margin-top:8px">把最容易返工的风格与结构细节，解决在第一款样稿阶段</p>
+      </div>
+      <div>
+        <div class="eyebrow">五步稳稳交货 · 资料齐备后标准排期约三周</div>
+        <h2>怎么开始最省心？先发厂名和旧网址就行</h2>
+        <div class="step-stack" style="margin-top:16px">
+          <div class="step-item">
+            <strong>第一步｜接洽前不用填长表：发厂名 + 旧网址或旧画册</strong>
+            <p>我们先看完现有页面，整理一页实在的改进建议，用 20 分钟线上演示同类成品。</p>
+          </div>
+          <div class="step-item">
+            <strong>第二步｜先拿 1 款代表产品做样稿（防跑偏关键关）</strong>
+            <p>子玉团队先出 1 款场景图，大衍同步排好这 1 款的真实网页与一页资料单，厂里核对满意再批量铺开。</p>
+          </div>
+          <div class="step-item">
+            <strong>第三步｜一位联系人集中检查 + 源码印刷包完整移交</strong>
+            <p>付款与成果挂钩（启动 60% → 预览与画册样稿验收 30% → 上线移交结清 10%）；我们做错的细节免费修正，不占调整轮次。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="sec" id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <div>
+          <div class="eyebrow" style="color:#F2AD88">直接与创始人沟通 · 不经过层层销售转述</div>
+          <h2 style="color:#FFFFFF">加微信发来现有网址，先看一页改进建议与真实样稿</h2>
+          <p style="color:#D8E4E0;font-size:16px;margin:12px 0 20px">无论您是正在筹备春季家具展画册，还是想把老旧英文网升级成能接单的门面，都可以先拿一款主打产品试一下手感。</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px">
+            <a href="tel:18628016927" class="btn accent">电话联系：18628016927</a>
+            <button type="button" class="btn ghost" style="color:#FAF7EF;border-color:rgba(255,255,255,.35)" id="btn-copy-wx">复制微信号：18628016927</button>
+            <a href="https://my.feishu.cn/share/base/shrcnSEuHCzFN039XWlW2ZPDxAg" target="_blank" rel="noopener" class="btn ghost" style="color:#FAF7EF;border-color:rgba(255,255,255,.35)">填写 90 秒需求简表 ↗</a>
+          </div>
+          <p id="wx-copied" style="color:#F2AD88;font-size:13.5px;margin-top:10px;font-weight:600"></p>
+        </div>
+        <div class="qr-panel">
+          <img src="/assets/verified-wechat-qr.png" alt="扫码添加雷可扬微信">
+          <div>
+            <strong style="font-size:18px;color:var(--ink);display:block">扫码添加微信交流</strong>
+            <p style="font-size:14px;color:var(--muted);margin-top:4px">雷可扬｜成都大衍千机科技有限公司创始人<br>微信 / 电话：<span class="mono">18628016927</span></p>
+            <p style="font-size:12.5px;color:var(--accent);margin-top:6px;font-weight:600">发“厂名 + 旧网址”，免费为您做一页现网诊断</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div><strong style="color:#FFFFFF">成都大衍千机科技有限公司 × 子玉商业视觉</strong> · 制造业出海与参展门面联合方案</div>
+    <div>主官网：<a href="https://dayanqianji.com/" style="color:#F2AD88">dayanqianji.com</a> · 演示画册：<a href="/deck/">/deck/</a> · 英文单品真样：<a href="/sample/">/sample/</a></div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  const slider = document.getElementById('cn-slider');
+  const clip = document.getElementById('cn-clip');
+  const line = document.getElementById('cn-line');
+  const knob = document.getElementById('cn-knob');
+  function sync() {
+    const v = slider.value;
+    clip.style.clipPath = 'inset(0 ' + (100 - v) + '% 0 0)';
+    line.style.left = v + '%';
+    knob.style.left = v + '%';
+  }
+  slider.addEventListener('input', sync);
+  sync();
+
+  const bImg = document.getElementById('cn-before');
+  const aImg = document.getElementById('cn-after');
+  const note = document.getElementById('cn-note');
+  document.querySelectorAll('#cn-chips .chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#cn-chips .chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const z = btn.dataset.z;
+      const org = btn.dataset.org;
+      bImg.style.transformOrigin = org;
+      aImg.style.transformOrigin = org;
+      bImg.style.transform = z === '1' ? 'none' : 'scale(' + z + ')';
+      aImg.style.transform = z === '1' ? 'none' : 'scale(' + z + ')';
+      note.textContent = btn.dataset.note;
+    });
+  });
+
+  const TABS = {
+    web: {
+      kicker: '成品形态 01 · 独立官网单品页',
+      title: '让欧美采购商三分钟看全规格，直接拿上采购会讨论',
+      desc: '海外买手习惯在电脑大屏上同时打开几家工厂对比。我们把每款家具的场景大图、长宽高尺寸、框架厚度、面料说明和起订量排在同一页，点一下就能保存一页产品资料单，询价时自动带上对应型号。',
+      bullets: [
+        '海外电脑与手机打开干净利索，同时方便谷歌与海外常用 AI 搜索工具读取产品参数',
+        '配好直观后台与 15 分钟操作视频，文员自己就能换新产品图、改尺寸',
+        '约定范围内的网站代码、图片原片与管理账号清清楚楚移交工厂'
+      ]
+    },
+    print: {
+      kicker: '成品形态 02 · 24 页参展印刷画册文件',
+      title: '符合印厂色彩与裁切标准，展位现场翻阅有分量',
+      desc: '左页大图烘托庭院或室内空间感，右页整齐排列尺寸线稿、面料色卡与装柜量参数。按印刷厂标准预留 3mm 裁切边，正式印大货前建议先打 1 本实体样书核准颜色。',
+      bullets: [
+        '画册型号、尺寸与独立官网完全同步，避免业务员报价拿错版本',
+        '交付高清印刷文件与可编辑源文件包',
+        '比单独在外面找画册设计公司重头沟通省下一半时间'
+      ]
+    },
+    ali: {
+      kicker: '成品形态 03 · 阿里国际站详情页配图包',
+      title: '切好平台标准宽度，工厂运营一小时直接替换上架',
+      desc: '针对国际站买手上下快速滑动的看货习惯，把同款产品的场景主图、扶手编织细节图、尺寸表与工厂实力模块切成标准宽幅组图，省去另外请美工排版的开销。',
+      bullets: [
+        '包含首屏 5 张套图与详情页长图切片',
+        '重点突出材质做工、包装保护与混柜起订说明',
+        '让老店铺不用大改装修也能焕然一新'
+      ]
+    },
+    amz: {
+      kicker: '成品形态 04 · 亚马逊店铺场景与尺寸图',
+      title: '适配跨境品牌旗舰店横幅与尺寸对比模块',
+      desc: '面向已有亚马逊店铺或准备利用海外仓现货拓展家庭零售的工贸一体厂，同步输出桌面与手机双端尺寸的生活场景图与清晰尺寸标注图。',
+      bullets: [
+        '贴合欧美家庭露台与客厅审美，告别生硬抠图感',
+        '清晰标注英制（英寸）与公制（毫米）双单位尺寸，减少买错退货',
+        '若想单独建海外家庭零售刷卡商城，也可直接复用同套图片'
+      ]
+    }
+  };
+
+  document.querySelectorAll('#cn-tabs .out-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('#cn-tabs .out-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const d = TABS[tab.dataset.k];
+      document.getElementById('p-kicker').textContent = d.kicker;
+      document.getElementById('p-title').textContent = d.title;
+      document.getElementById('p-desc').textContent = d.desc;
+      document.getElementById('p-list').innerHTML = d.bullets.map(b => '<li>' + b + '</li>').join('');
+    });
+  });
+
+  document.getElementById('btn-copy-wx').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('18628016927');
+      document.getElementById('wx-copied').textContent = '已复制微信号 18628016927，打开微信直接粘贴添加即可。';
+    } catch (_) {
+      document.getElementById('wx-copied').textContent = '微信号：18628016927';
+    }
+  });
+})();
+</script>
+</body>
+</html>
